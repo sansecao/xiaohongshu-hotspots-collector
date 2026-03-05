@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 虚拟环境
+venv/
+env/
+ENV/
+
+# 缓存和日志（可选：如果不想上传运行数据）
+cache/
+logs/
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Claude Code
+.claude/
+
+# 个人数据
+已发布标题索引.txt
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+*~

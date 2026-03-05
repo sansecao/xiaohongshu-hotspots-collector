@@ -1,0 +1,65 @@
+{
+  "name": "xhs-hotspots-collector",
+  "version": "3.0.0",
+  "description": "小红书热点采集器 - 专注于抓取和缓存热点，供OpenClaw读取生成文案",
+  "author": "user",
+  "entry_point": "main.py",
+
+  "inputs": {
+    "source": {
+      "type": "string",
+      "enum": ["all", "zhihu", "weibo", "douyin", "weixin", "xiaohongshu"],
+      "default": "all",
+      "description": "热点来源平台 (all=聚合所有平台)"
+    },
+    "count": {
+      "type": "integer",
+      "default": 50,
+      "minimum": 10,
+      "maximum": 100,
+      "description": "抓取数量"
+    }
+  },
+
+  "outputs": {
+    "status": "string",
+    "total": "integer",
+    "new_added": "integer",
+    "cache_file": "string"
+  },
+
+  "permissions": [
+    "web_fetch",
+    "file_read",
+    "file_write"
+  ],
+  
+  "sources": {
+    "xiaohongshu": {
+      "name": "小红书热点榜",
+      "limit": 20,
+      "enabled": true,
+      "note": "需要登录访问"
+    },
+    "zhihu": {
+      "name": "知乎热榜",
+      "limit": 80,
+      "enabled": true
+    },
+    "weibo": {
+      "name": "微博热搜",
+      "limit": 20,
+      "enabled": true
+    },
+    "douyin": {
+      "name": "抖音热榜",
+      "limit": 20,
+      "enabled": true
+    },
+    "weixin": {
+      "name": "微信24h热文榜",
+      "limit": 20,
+      "enabled": true
+    }
+  }
+}
